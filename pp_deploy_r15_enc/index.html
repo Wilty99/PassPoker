@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Passion Play Poker®</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow-x:hidden;}
+
+body{
+  background:linear-gradient(160deg,#0a0e2a 0%,#141852 25%,#1a1060 50%,#2d1570 75%,#0a0e2a 100%);
+  font-family:'Oswald',sans-serif;
+  color:#fff;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  user-select:none;-webkit-user-select:none;
+  position:relative;
+}
+
+/* Subtle star/sparkle background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,0.4),transparent),
+             radial-gradient(1px 1px at 30% 70%,rgba(255,255,255,0.3),transparent),
+             radial-gradient(1.5px 1.5px at 50% 10%,rgba(255,215,0,0.4),transparent),
+             radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,0.3),transparent),
+             radial-gradient(1px 1px at 90% 80%,rgba(255,215,0,0.3),transparent),
+             radial-gradient(1.5px 1.5px at 15% 90%,rgba(255,255,255,0.3),transparent),
+             radial-gradient(1px 1px at 85% 15%,rgba(255,215,0,0.4),transparent),
+             radial-gradient(1px 1px at 60% 60%,rgba(255,255,255,0.2),transparent);
+  pointer-events:none;
+}
+
+/* Purple/magenta ambient glow */
+body::after{
+  content:'';position:fixed;z-index:0;
+  width:600px;height:600px;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(180,50,200,0.15) 0%,rgba(100,20,180,0.08) 40%,transparent 70%);
+  pointer-events:none;
+}
+
+.container{position:relative;z-index:1;text-align:center;padding:2rem 1rem;width:100%;max-width:900px;}
+
+/* Gold spade logo */
+.logo{margin-bottom:0.5rem;}
+.logo svg{width:64px;height:64px;filter:drop-shadow(0 0 12px rgba(255,215,0,0.6));}
+
+/* Title */
+.brand{
+  font-family:'Russo One',sans-serif;
+  font-size:2.2rem;
+  letter-spacing:0.08em;
+  color:#facc15;
+  text-shadow:0 0 20px rgba(250,204,21,0.4),0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom:0.3rem;
+}
+.brand sup{font-size:0.5em;vertical-align:super;}
+
+.subtitle{
+  font-size:1.3rem;
+  font-weight:500;
+  letter-spacing:0.15em;
+  color:#c0c8e8;
+  text-shadow:0 0 10px rgba(100,140,255,0.3);
+  margin-bottom:2.5rem;
+}
+
+/* Game cards grid */
+.games{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+}
+
+.game-card{
+  width:340px;
+  border-radius:16px;
+  padding:4px;
+  cursor:pointer;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+  text-decoration:none;
+  position:relative;
+}
+.game-card:hover{transform:translateY(-8px) scale(1.03);}
+
+/* Neon glow borders */
+.game-card.crashpad{
+  background:linear-gradient(135deg,#facc15,#f59e0b,#facc15);
+  box-shadow:0 0 20px rgba(250,204,21,0.4),0 0 40px rgba(250,204,21,0.15);
+}
+.game-card.crashpad:hover{
+  box-shadow:0 0 30px rgba(250,204,21,0.7),0 0 60px rgba(250,204,21,0.3);
+}
+.game-card.meteor{
+  background:linear-gradient(135deg,#06b6d4,#3b82f6,#06b6d4);
+  box-shadow:0 0 20px rgba(6,182,212,0.4),0 0 40px rgba(6,182,212,0.15);
+}
+.game-card.meteor:hover{
+  box-shadow:0 0 30px rgba(6,182,212,0.7),0 0 60px rgba(59,130,246,0.3);
+}
+
+.game-inner{
+  background:linear-gradient(180deg,#1a1060 0%,#2d1080 50%,#1a0a50 100%);
+  border-radius:13px;
+  padding:2rem 1.5rem 1.5rem;
+  display:flex;flex-direction:column;align-items:center;
+  min-height:320px;
+  position:relative;overflow:hidden;
+}
+
+/* Star burst background inside cards */
+.game-inner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,0.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* Game icon area */
+.game-icon{
+  width:140px;height:140px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+  position:relative;
+}
+
+/* Crash Pad icon — rocket/explosion feel */
+.crashpad .game-icon-inner{
+  font-size:5rem;
+  filter:drop-shadow(0 0 15px rgba(250,204,21,0.5));
+  animation:iconFloat 3s ease-in-out infinite;
+}
+
+/* Meteor icon — comet/space feel */
+.meteor .game-icon-inner{
+  font-size:5rem;
+  filter:drop-shadow(0 0 15px rgba(6,182,212,0.5));
+  animation:iconFloat 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes iconFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+.game-title{
+  font-family:'Russo One',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:0.05em;
+  color:#e0e0ff;
+  margin-bottom:0.2rem;
+}
+
+.game-name{
+  font-family:'Russo One',sans-serif;
+  font-size:1.6rem;
+  letter-spacing:0.04em;
+  margin-bottom:1.2rem;
+}
+.crashpad .game-name{
+  color:#facc15;
+  text-shadow:0 0 15px rgba(250,204,21,0.5);
+}
+.meteor .game-name{
+  color:#22d3ee;
+  text-shadow:0 0 15px rgba(34,211,238,0.5);
+}
+
+.select-btn{
+  font-family:'Oswald',sans-serif;
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:0.12em;
+  padding:0.7rem 2.5rem;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:linear-gradient(180deg,#fde047,#f59e0b);
+  color:#1a0a30;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.3);
+  transition:transform 0.15s,box-shadow 0.15s;
+  position:relative;z-index:1;
+}
+.select-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(250,204,21,0.4),inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.select-btn:active{
+  transform:translateY(1px);
+  box-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* TM line */
+.game-tm{
+  font-size:0.65rem;
+  color:rgba(200,200,230,0.5);
+  margin-top:0.6rem;
+  letter-spacing:0.05em;
+}
+
+/* Footer */
+.footer{
+  margin-top:3rem;
+  text-align:center;
+  color:rgba(160,170,210,0.5);
+  font-size:0.65rem;
+  letter-spacing:0.05em;
+  line-height:1.6;
+}
+
+/* Responsive */
+.mobile-notice{display:none;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);border-radius:10px;padding:0.8rem 1.2rem;margin-bottom:1.5rem;text-align:center;color:#c0c8e8;font-size:0.85rem;line-height:1.5;}
+.mobile-notice b{color:#facc15;}
+
+.meteor-toggle{margin-top:0.6rem;margin-bottom:0.2rem;}
+.toggle-label{display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.75rem;color:rgba(200,200,230,0.6);}
+.toggle-label input{accent-color:#06b6d4;width:14px;height:14px;cursor:pointer;}
+.toggle-text{letter-spacing:0.05em;transition:color 0.2s;}
+.toggle-label input:checked~.toggle-text{color:#22d3ee;}
+
+@media(max-width:750px){
+  .games{flex-direction:column;align-items:center;}
+  .game-card{width:min(340px,90vw);}
+  .brand{font-size:1.6rem;}
+  .subtitle{font-size:1rem;margin-bottom:1.5rem;}
+  .mobile-notice{display:block;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Logo -->
+  <div class="logo">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="32" y1="4" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 4C32 4 8 28 8 40C8 52 19 58 32 58C45 58 56 52 56 40C56 28 32 4 32 4Z" fill="url(#goldGrad)" stroke="#fde047" stroke-width="1"/>
+      <circle cx="32" cy="34" r="3" fill="#1a0a30" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- Brand -->
+  <h1 class="brand">PASSION PLAY POKER<sup>®</sup></h1>
+  <p class="subtitle">SELECT A GAME</p>
+
+  <div class="mobile-notice">
+    <b>📱 Best experienced on desktop or laptop.</b><br>Mobile support coming soon.
+  </div>
+
+  <!-- Game Cards -->
+  <div class="games">
+
+    <!-- Crash Pad -->
+    <a href="./crashpad/index.html" class="game-card crashpad">
+      <div class="game-inner">
+        <div class="game-icon">
+          <div class="game-icon-inner">🚀</div>
+        </div>
+        <div class="game-title">Passion Play<sup>®</sup></div>
+        <div class="game-name">Crash Pad™</div>
+        <button class="select-btn" onclick="return true;">SELECT GAME</button>
+        <div class="game-tm">Patents Pending</div>
+      </div>
+    </a>
+
+    <!-- Meteor Poker -->
+    <div class="game-card meteor" onclick="var t=document.getElementById('meteorTest');window.location.href=t.checked?'./meteor/test.html':'./meteor/index.html';" style="cursor:pointer;">
+      <div class="game-inner">
+        <div class="game-icon">
+          <div class="game-icon-inner">☄️</div>
+        </div>
+        <div class="game-title">Passion Play<sup>®</sup></div>
+        <div class="game-name">Meteor Poker™</div>
+        <button class="select-btn" onclick="return true;">SELECT GAME</button>
+        <div class="meteor-toggle" onclick="event.stopPropagation();">
+          <label class="toggle-label">
+            <input type="checkbox" id="meteorTest">
+            <span class="toggle-text">Test Mode</span>
+          </label>
+        </div>
+        <div class="game-tm">Patents Pending</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2026 Vista Gaming International LLC. All Rights Reserved.<br>
+    FOR ENTERTAINMENT ONLY • NO REAL MONEY • NO PRIZES
+  </div>
+
+</div>
+
+</body>
+</html>
